@@ -1,10 +1,22 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Lightbulb, Pen, Code, Search, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 
-const ProductLifecycleDesign = () => {
-  const [currentPage, setCurrentPage] = useState(0);
+type VisualType = 'brainstorm' | 'ui-design' | 'code-implementation' | 'testing' | 'iteration';
 
-  const pages = [
+interface Page {
+  id: string;
+  title: string;
+  icon: React.ComponentType<any>;
+  color: string;
+  description: string;
+  visual: VisualType;
+  annotations: string[];
+}
+
+const ProductLifecycleDesign: React.FC = () => {
+  const [currentPage, setCurrentPage] = useState<number>(0);
+
+  const pages: Page[] = [
     {
       id: 'ideacion',
       title: 'Ideación',
@@ -68,11 +80,11 @@ const ProductLifecycleDesign = () => {
     }
   };
 
-  const goToPage = (index) => {
+  const goToPage = (index: number) => {
     setCurrentPage(index);
   };
 
-  const renderVisual = (type) => {
+  const renderVisual = (type: VisualType): React.ReactNode => {
     switch(type) {
       case 'brainstorm':
         return (
@@ -321,7 +333,7 @@ const ProductLifecycleDesign = () => {
         {/* Page Navigation Dots */}
         <div className="bg-white border-b border-gray-200 px-8 py-3">
           <div className="flex items-center justify-center space-x-3">
-            {pages.map((page, index) => (
+            {pages.map((page: Page, index: number) => (
               <button
                 key={page.id}
                 onClick={() => goToPage(index)}
@@ -372,7 +384,7 @@ const ProductLifecycleDesign = () => {
                 <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
                   Elementos Clave
                 </h3>
-                {currentPageData.annotations.map((annotation, index) => (
+                {currentPageData.annotations.map((annotation: string, index: number) => (
                   <div 
                     key={index}
                     className="flex items-center space-x-3 group"
